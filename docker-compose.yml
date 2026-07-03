@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    command: uvicorn main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db_produksi
+      - db_marketing
+      - db_admin
+
+  db_produksi:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: produksi_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+    # Menambahkan volume untuk menyimpan data permanen
+    volumes:
+      - produksi_data:/var/lib/postgresql/data
+      
+  db_marketing:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: marketing_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+    volumes:
+      - marketing_data:/var/lib/postgresql/data
+
+  db_admin:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: admin_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+    volumes:
+      - admin_data:/var/lib/postgresql/data
+
+# Mendeklarasikan nama-nama volume di luar services
+volumes:
+  produksi_data:
+  marketing_data:
+  admin_data:
